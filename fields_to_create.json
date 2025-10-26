@@ -1,0 +1,118 @@
+[
+  {
+    "name": "project",
+  "description": "Wiki project (wikipedia, wikibooks, wikinews, wikiquote, wikidata)",
+    "type": "STRING",
+    "facet": true,
+    "multiValueFacet": false,
+    "includeInQuery": true,
+    "includeInResults": true,
+    "mergeWithLexicon": true
+  },
+  {
+    "name": "documenttype",
+  "description": "Logical type of page: Article, Section, Book, News, Quote, Entity",
+    "type": "STRING",
+    "facet": true,
+    "multiValueFacet": false,
+    "includeInQuery": true,
+    "includeInResults": true
+  },
+  {
+    "name": "categories",
+    "description": "Non-hidden page categories",
+    "type": "STRING",
+    "facet": false,
+    "multiValueFacet": true,
+    "multiValueFacetTokenizers": ";",
+    "includeInQuery": true,
+    "includeInResults": true
+  },
+  {
+    "name": "infobox_type",
+    "description": "Caption/heading of the page infobox (if any)",
+    "type": "STRING",
+    "facet": true,
+    "multiValueFacet": false,
+    "includeInQuery": true,
+    "includeInResults": true
+  },
+  {
+    "name": "has_image",
+    "description": "Whether the page has at least one image",
+    "type": "STRING",
+    "facet": true,
+    "multiValueFacet": false,
+    "includeInQuery": true,
+    "includeInResults": true
+  },
+  {
+    "name": "geo_lat",
+    "description": "Latitude from page summary coordinates",
+    "type": "DOUBLE",
+    "facet": false,
+    "multiValueFacet": false,
+    "includeInResults": true
+  },
+  {
+    "name": "geo_lon",
+    "description": "Longitude from page summary coordinates",
+    "type": "DOUBLE",
+    "facet": false,
+    "multiValueFacet": false,
+    "includeInResults": true
+  },
+  {
+    "name": "language",
+    "description": "Language code of the page (e.g., en)",
+    "type": "STRING",
+    "facet": true,
+    "includeInQuery": true,
+    "includeInResults": true
+  },
+  {
+    "name": "section_heading",
+    "description": "Heading for section items",
+    "type": "STRING",
+    "facet": false,
+    "multiValueFacet": false,
+    "includeInQuery": true,
+    "includeInResults": true,
+    "mergeWithLexicon": true
+  },
+  {
+    "name": "parent_id",
+    "description": "Permanent id of the parent page for section items",
+    "type": "STRING",
+    "facet": false,
+    "multiValueFacet": false,
+    "includeInQuery": true,
+    "includeInResults": true
+  },
+  {
+    "name": "position",
+    "description": "Section order within the parent page",
+    "type": "LONG_64",
+    "facet": false,
+    "multiValueFacet": false,
+    "includeInResults": true
+  },
+  {
+    "name": "summary",
+    "description": "Short description or extract",
+    "type": "STRING",
+    "facet": false,
+    "multiValueFacet": false,
+    "includeInQuery": true,
+    "includeInResults": true,
+    "mergeWithLexicon": true
+  },
+  {
+    "name": "images",
+    "description": "Image URLs (lead/thumbnail)",
+    "type": "STRING",
+    "facet": false,
+    "multiValueFacet": false,
+    "includeInResults": true
+  }
+]

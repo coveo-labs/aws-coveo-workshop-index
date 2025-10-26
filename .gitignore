@@ -1,0 +1,35 @@
+# Python caches and compiled artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+
+# Virtual environments
+.venv/
+.env/
+.env.local
+
+# Environment and secret config
+.env
+.env.*.local
+
+# Project output and logs
+output/
+logs/
+*.log
+
+# Coveo debug exports
+*.jsonl
+
+# Editor settings
+.vscode/
+.idea/
+
+# Node/JavaScript dependencies
+ui/**/node_modules/
+ui/**/.next/
+
+# System files
+.DS_Store
+Thumbs.db

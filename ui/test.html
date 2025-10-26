@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Coveo API Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        button { padding: 10px 20px; margin: 10px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        .result { background: #f8f9fa; padding: 15px; margin: 10px 0; border-radius: 5px; border-left: 4px solid #007bff; }
+        .error { border-left-color: #dc3545; background: #f8d7da; }
+        pre { background: #e9ecef; padding: 10px; border-radius: 3px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <h1>Coveo API Test</h1>
+    
+    <button onclick="testConnection()">Test Connection</button>
+    <button onclick="testSearch()">Test Search</button>
+    <button onclick="clearResults()">Clear</button>
+    
+    <div id="results"></div>
+
+    <script>
+        const API_BASE = 'http://localhost:3003';
+        
+        function log(message, isError = false) {
+            const div = document.createElement('div');
+            div.className = isError ? 'result error' : 'result';
+            div.innerHTML = message;
+            document.getElementById('results').appendChild(div);
+        }
+        
+        function clearResults() {
+            document.getElementById('results').innerHTML = '';
+        }
+        
+        async function testConnection() {
+            try {
+                log('🧪 Testing connection...');
+                const response = await fetch(`${API_BASE}/api/test`);
+                const data = await response.json();
+                
+                if (response.ok) {
+                    log(`✅ Connection successful!<br>
+                         Total documents: ${data.totalCount}<br>
+                         Has results: ${data.hasResults}<br>
+                         Facets: ${data.facetsCount}<br>
+                         Org ID: ${data.config.orgId}`);
+                } else {
+                    log(`❌ Connection failed: ${data.message}`, true);
+                }
+            } catch (error) {
+                log(`❌ Error: ${error.message}`, true);
+            }
+        }
+        
+        async function testSearch() {
+            try {
+                log('🔍 Testing search...');
+                const response = await fetch(`${API_BASE}/api/search`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        query: 'banking',
+                        backendMode: 'coveo',
+                        numberOfResults: 5
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    log(`✅ Search successful!<br>
+                         Query: "banking"<br>
+                         Total results: ${data.totalCount}<br>
+                         Results returned: ${data.results?.length || 0}<br>
+                         Facets: ${data.facets?.length || 0}<br>
+                         First result: ${data.results?.[0]?.title || 'N/A'}`);
+                    
+                    if (data.facets && data.facets.length > 0) {
+                        const facetInfo = data.facets.map(f => 
+                            `${f.field}: ${f.values.length} values`
+                        ).join('<br>');
+                        log(`📊 Facets:<br>${facetInfo}`);
+                    }
+                } else {
+                    log(`❌ Search failed: ${data.error}`, true);
+                    log(`<pre>${JSON.stringify(data, null, 2)}</pre>`, true);
+                }
+            } catch (error) {
+                log(`❌ Error: ${error.message}`, true);
+            }
+        }
+    </script>
+</body>
+</html>
