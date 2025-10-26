@@ -33,3 +33,4 @@ ui/**/.next/
 # System files
 .DS_Store
 Thumbs.db
+ui/
