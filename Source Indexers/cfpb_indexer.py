@@ -1,8 +1,18 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """Scraper for cfpb → writes Coveo-ready JSON batches (schema identical to Wikimedia indexer)."""
-import os, re, time
-from common_scraper_lib import fetch_urls_from_sitemaps, parse_page_common, write_batches
+import os
+import re
+import sys
+import time
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+COMMON_LIB_DIR = REPO_ROOT / "Common Libraries"
+if str(COMMON_LIB_DIR) not in sys.path:
+    sys.path.insert(0, str(COMMON_LIB_DIR))
+
+from common_scraper_lib import fetch_urls_from_sitemaps, parse_page_common, write_batches  # type: ignore[import]
 
 OUTPUT_DIR = os.environ.get("OUTPUT_DIR", "output/cfpb")
 BATCH_SIZE = int(os.environ.get("BATCH_SIZE", "100"))

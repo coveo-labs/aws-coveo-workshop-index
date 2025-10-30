@@ -10,7 +10,7 @@
 2. Run the helper script:
 
    ```bash
-   python create_coveo_fields.py
+   python "Field Management/create_coveo_fields.py"
    ```
 
    The script reads the field JSON (default `fields_to_create.json`) and issues a POST request to the Coveo Platform API. You will see the HTTP status and response body, which lists any fields that were created or already existed.
@@ -23,9 +23,9 @@ You need an API key with administrative privileges. Replace `<ORG_ID>` and `<ADM
 
 ```bash
 curl -X POST "https://platform.cloud.coveo.com/rest/organizations/<ORG_ID>/indexes/fields/batch/create" \
-  -H "Authorization: Bearer <ADMIN_API_KEY>" \
-  -H "Content-Type: application/json" \
-  -d @fields_to_create.json
+   -H "Authorization: Bearer <ADMIN_API_KEY>" \
+   -H "Content-Type: application/json" \
+   -d @"Field Management/fields_to_create.json"
 ```
 
 ## Option 3: Manual creation in Coveo Administration Console

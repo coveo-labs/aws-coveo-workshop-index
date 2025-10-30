@@ -22,18 +22,17 @@ This tool extracts content from multiple Wikimedia projects (Wikipedia, Wikibook
 
 | Source | Scraper Script | Output Folder | Push Script |
 | --- | --- | --- | --- |
-| Wikimedia Projects (Wikipedia, Wikibooks, Wikinews, Wikiquote, Wikidata) | `wikimedia_to_coveo_indexer.py` | `output/wikimedia/` | `push_wikimedia.py` or `coveo_push_batch.py` |
-| FTC Consumer Advice | `ftc_indexer.py` | `output/ftc/` | `push_ftc.py` |
-| IRS Tax Guidance | `irs_indexer.py` | `output/irs/` | `push_irs.py` |
-| FinCEN Advisories | `fincen_indexer.py` | `output/fincen/` | `push_fincen.py` |
-| MyMoney.gov | `mymoney_indexer.py` | `output/mymoney/` | `push_mymoney.py` |
-| Federal Reserve Education | `frb_indexer.py` | `output/frb/` | `push_frb.py` |
-| OCC Consumer Protection | `occ_indexer.py` | `output/occ/` | `push_occ.py` |
-| NCUA Consumer Assistance | `ncua_indexer.py` | `output/ncua/` | `push_ncua.py` |
-| CFPB Consumer Finance | `cfpb_indexer.py` | `output/cfpb/` | `push_cfpb.py` |
-| FDIC Consumer News | `fdic_indexer.py` | `output/fdic/` | `push_fdic.py` |
-| UK FCDO Travel Advice | `fcdo_indexer.py` | `output/fcdo/` | `push_fcdo.py` |
-| Investor.gov | `investor_gov_indexer.py` | `output/investor_gov/` | `push_investor_gov.py` |
+| Wikimedia Projects (Wikipedia, Wikibooks, Wikinews, Wikiquote, Wikidata) | `Source Indexers/wikimedia_to_coveo_indexer.py` | `output/wikimedia/` | `Push Scripts/push_wikimedia.py` or `Push Scripts/coveo_push_batch.py` |
+| FTC Consumer Advice | `Source Indexers/ftc_indexer.py` | `output/ftc/` | `Push Scripts/push_ftc.py` |
+| IRS Tax Guidance | `Source Indexers/irs_indexer.py` | `output/irs/` | `Push Scripts/push_irs.py` |
+| FinCEN Advisories | `Source Indexers/fincen_indexer.py` | `output/fincen/` | `Push Scripts/push_fincen.py` |
+| MyMoney.gov | `Source Indexers/mymoney_indexer.py` | `output/mymoney/` | `Push Scripts/push_mymoney.py` |
+| Federal Reserve Education | `Source Indexers/frb_indexer.py` | `output/frb/` | `Push Scripts/push_frb.py` |
+| OCC Consumer Protection | `Source Indexers/occ_indexer.py` | `output/occ/` | `Push Scripts/push_occ.py` |
+| NCUA Consumer Assistance | `Source Indexers/ncua_indexer.py` | `output/ncua/` | `Push Scripts/push_ncua.py` |
+| CFPB Consumer Finance | `Source Indexers/cfpb_indexer.py` | `output/cfpb/` | `Push Scripts/push_cfpb.py` |
+| FDIC Consumer News | `Source Indexers/fdic_indexer.py` | `output/fdic/` | `Push Scripts/push_fdic.py` |
+| Investor.gov | `Source Indexers/investor_gov_indexer.py` | `output/investor_gov/` | `Push Scripts/push_investor_gov.py` |
 
 Each scraper emits Coveo-ready JSON batches. Run the matching `push_<source>.py` helper to upload that content into your Coveo organization.
 
@@ -133,7 +132,7 @@ Your API keys need the following permissions:
 Before indexing content, create the custom fields in Coveo. The quickest path is the bundled helper script:
 
 ```bash
-python create_coveo_fields.py
+python "Field Management/create_coveo_fields.py"
 ```
 
 What the script does:
@@ -141,7 +140,7 @@ What the script does:
 - Calls the Coveo Platform REST API to create each field defined in `fields_to_create.json`
 - Prints the HTTP status plus any response payload for auditing
 
-You only need to run this once per Coveo organization (or whenever you change the field definitions). See `create_fields_instructions.md` if you prefer curl, PowerShell, or manual setup.
+You only need to run this once per Coveo organization (or whenever you change the field definitions). See `Field Management/create_fields_instructions.md` if you prefer curl, PowerShell, or manual setup.
 
 Fields created by the script:
 - `project` - Wikimedia project type (wikipedia, wikibooks, wikinews, wikiquote, etc.)
@@ -159,19 +158,19 @@ Run the scraper scripts you need. Each one writes JSON batches into `output/<sou
 
 ```bash
 # Wikimedia (Wikipedia + sister projects)
-python wikimedia_to_coveo_indexer.py
+python "Source Indexers/wikimedia_to_coveo_indexer.py"
 
 # Finance and agency sources
-python ftc_indexer.py
-python irs_indexer.py
-python fincen_indexer.py
-python mymoney_indexer.py
-python frb_indexer.py
-python occ_indexer.py
-python ncua_indexer.py
-python cfpb_indexer.py
-python fdic_indexer.py
-python investor_gov_indexer.py
+python "Source Indexers/ftc_indexer.py"
+python "Source Indexers/irs_indexer.py"
+python "Source Indexers/fincen_indexer.py"
+python "Source Indexers/mymoney_indexer.py"
+python "Source Indexers/frb_indexer.py"
+python "Source Indexers/occ_indexer.py"
+python "Source Indexers/ncua_indexer.py"
+python "Source Indexers/cfpb_indexer.py"
+python "Source Indexers/fdic_indexer.py"
+python "Source Indexers/investor_gov_indexer.py"
 
 ```
 
@@ -213,25 +212,20 @@ Use the companion `push_<source>.py` scripts to send the generated JSON to Coveo
 
 ```bash
 # Wikimedia (scans output/wikimedia/*.json)
-python push_wikimedia.py
+python "Push Scripts/push_wikimedia.py"
 
 # Finance and agency sources
-python push_ftc.py
-python push_irs.py
-python push_fincen.py
-python push_mymoney.py
-python push_frb.py
-python push_occ.py
-python push_ncua.py
-python push_cfpb.py
-python push_fdic.py
-python push_investor_gov.py
+python "Push Scripts/push_ftc.py"
+python "Push Scripts/push_irs.py"
+python "Push Scripts/push_fincen.py"
+python "Push Scripts/push_mymoney.py"
+python "Push Scripts/push_frb.py"
+python "Push Scripts/push_occ.py"
+python "Push Scripts/push_ncua.py"
+python "Push Scripts/push_cfpb.py"
+python "Push Scripts/push_fdic.py"
+python "Push Scripts/push_investor_gov.py"
 
-# Travel & transportation
-python push_fcdo.py
-python push_cdc_travel.py
-python push_state_travel.py
-python push_tsa_faa.py
 ```
 
 Tips:
@@ -253,7 +247,7 @@ npm start
 
 1. **Environment** – Activate the virtual environment and confirm dependencies are installed.
 2. **Configuration** – Ensure `.env` includes the Coveo org ID plus each source ID/API key you plan to use.
-3. **Fields** – Run `python create_coveo_fields.py` (or follow `create_fields_instructions.md`) once per Coveo organization.
+3. **Fields** – Run `python "Field Management/create_coveo_fields.py"` (or follow `Field Management/create_fields_instructions.md`) once per Coveo organization.
 4. **Scrape** – Execute the necessary `*_indexer.py` scripts; verify batches appear under `output/<source>/`.
 5. **Push** – Run the matching `push_<source>.py` scripts. Use `DEBUG_PUSH=1` for verbose diagnostics when needed.
 6. **Validate** – Monitor the Coveo Push dashboard and spot-check results with the demo UI or Search API.
@@ -261,19 +255,25 @@ npm start
 ## File Structure
 
 ```
-├── common_scraper_lib.py            # Shared scraper utilities (HTTP helpers, parsing, etc.)
-├── common_push_lib.py               # Shared Coveo push helpers
-├── wikimedia_to_coveo_indexer.py    # Wikimedia scraper
-├── ftc_indexer.py                   # FTC Consumer Advice scraper
-├── irs_indexer.py                   # IRS news scraper
-├── ...                              # Additional *_indexer.py scrapers for each source
-├── push_wikimedia.py                # Push helper for Wikimedia batches
-├── push_ftc.py                      # Push helper for FTC batches
-├── ...                              # Additional push_<source>.py scripts
-├── coveo_push_batch.py              # Generic batch uploader
-├── create_coveo_fields.py           # Field creation script
-├── fields_to_create.json            # Field definitions
-├── create_fields_instructions.md    # Field creation guide
+├── Common Libraries/                # Shared libraries used by scrapers and push scripts
+│   ├── common_scraper_lib.py
+│   └── common_push_lib.py
+├── Field Management/                # Coveo custom field helpers and docs
+│   ├── create_coveo_fields.py
+│   ├── create_fields_one_by_one.py
+│   ├── create_fields_instructions.md
+│   └── fields_to_create.json
+├── Push Scripts/                    # Helper scripts that upload batches to Coveo
+│   ├── coveo_push_batch.py
+│   ├── push_wikimedia.py
+│   ├── push_ftc.py
+│   ├── push_irs.py
+│   └── ...
+├── Source Indexers/                 # Scrapers for each supported source
+│   ├── wikimedia_to_coveo_indexer.py
+│   ├── ftc_indexer.py
+│   ├── irs_indexer.py
+│   └── ...
 ├── requirements.txt                 # Python dependencies
 ├── output/                          # Generated JSON batches (Git ignored)
 ├── ui/                              # Optional search UI prototype
